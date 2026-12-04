@@ -51,7 +51,7 @@ async function getAllFlights(query) {
   //trips = MUM-DEL
 
     if (query.trips) {
-        [departureAirportId, arrivalAirportId] = query.trips.split("-");
+        const [departureAirportId, arrivalAirportId] = query.trips.split("-");
 
         if (!departureAirportId || !arrivalAirportId) {
             throw new AppError("Trips parameter is invalid", StatusCodes.BAD_REQUEST);
@@ -73,7 +73,7 @@ async function getAllFlights(query) {
 
 
     if (query.price) {
-        [minPrice, maxPrice] = query.price.split("-");
+        const [minPrice, maxPrice] = query.price.split("-");
         customFilter.price = {
             [Op.between]: [minPrice, ((maxPrice == undefined) ? 200000 : maxPrice)],
         }

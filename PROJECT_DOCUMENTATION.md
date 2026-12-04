@@ -69,3 +69,12 @@ Phase 1 uses simulated disruptions. No live airline feed is integrated.
 Configure the development database in `src/config/config.json`, apply all
 Sequelize migrations, start RabbitMQ, and run `npm run dev`. Catalogue reads
 may be public through the Gateway; mutations are admin-only at the Gateway.
+
+### Showcase catalogue
+
+After migrations, run `npm run seed:showcase` to create an idempotent
+presentation dataset. It includes 12 Indian airports, 22 directional routes,
+three aircraft with seat records, and two daily flights per route for the next
+30 days. The script never overwrites existing flights and is disabled in
+production. Run `npm run reset:showcase` to remove only its flights and
+aircraft.

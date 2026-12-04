@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "npx nodemon -L src/index.js"
+    "dev": "npx nodemon -L src/index.js",
+    "seed:showcase": "node scripts/seed-showcase-data.js",
+    "reset:showcase": "node scripts/seed-showcase-data.js --reset"
   },
   "author": "khushi gupta",
   "license": "ISC",

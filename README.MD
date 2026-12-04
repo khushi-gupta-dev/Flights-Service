@@ -17,6 +17,11 @@ The gateway allows catalogue reads and restricts mutations to admins. The fronte
 
 Configure `PORT` and the development database in `src/config/config.json`, apply Sequelize migrations, and run `npm run dev`.
 
+For a presentation-ready catalogue, run `npm run seed:showcase` after
+migrations. It is development-only and idempotently creates Indian airports,
+aircraft, seats, and twice-daily flights from tomorrow through 30 days ahead.
+Use `npm run reset:showcase` to remove only records created by this seeder.
+
 The disruption simulator persists a disruption and publishes a durable
 `disruption.created` event to the `skylink.events` RabbitMQ topic exchange.
 Configure `RABBITMQ_URL` and apply migration
